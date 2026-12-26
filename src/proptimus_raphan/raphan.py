@@ -8,18 +8,16 @@ import numpy as np
 import tqdm
 from ase import Atoms
 from ase.constraints import FixAtoms
+from ase.data import atomic_numbers
 from Bio.PDB import NeighborSearch, Structure
 from gfnff import GFNFF
 from math import dist
 import multiprocessing
 from multiprocessing import RawArray
 from pathlib import Path
-from rdkit import Chem
-from rdkit.Chem import rdDetermineBonds
-from rdkit.Geometry import Point3D
-from scipy.sparse import csr_matrix
 from scipy.spatial import cKDTree
 from proptimus_raphan.ancopt import ancopt
+from proptimus_raphan.bonds import bond_graph
 from proptimus_raphan.comparison import run_fixed_alpha_optimisations
 from proptimus_raphan.structure_files import STRUCTURE_FORMATS, read_formal_charges, read_structure, structure_format, structure_io
 from time import time
@@ -108,43 +106,29 @@ def init_worker(coordinates_param, updated_coordinates_param, formal_charges_par
 
 def build_static_data(structure):
     """Per-atom properties and the covalent bond graph of the whole structure (computed once).
-    Bonds are perceived by RDKit from the distances of atoms, in the same way as RDKit does it by reading a PDB file.
-    The RDKit molecule is built from the Biopython structure, so it does not depend on the format of the input file."""
+    Bonds are perceived from the distances of atoms, so they do not depend on the format of the input file."""
     atoms = list(structure.get_atoms())
-    mol = Chem.RWMol()
-    conformer = Chem.Conformer(len(atoms))
-    for index, atom in enumerate(atoms):
-        residue = atom.get_parent()
-        try:
-            rdkit_atom = Chem.Atom(atom.element.capitalize())
-        except RuntimeError:
+    for atom in atoms:
+        if atomic_numbers.get(atom.element.capitalize(), 0) == 0:  # 0 is the dummy atom X of ASE
+            residue = atom.get_parent()
             exit(f"\nERROR! Atom {atom.get_id()} of residue {residue.get_parent().id}:{residue.id[1]}:{residue.resname} has unknown element {atom.element}.\n")
-        residue_info = Chem.AtomPDBResidueInfo()  # residues are needed to perceive bonds of waters, metals and hydrogens
-        residue_info.SetResidueName(residue.resname)
-        residue_info.SetResidueNumber(residue.id[1])
-        residue_info.SetInsertionCode(residue.id[2])
-        residue_info.SetChainId(residue.get_parent().id)
-        rdkit_atom.SetMonomerInfo(residue_info)
-        mol.AddAtom(rdkit_atom)
-        conformer.SetAtomPosition(index, Point3D(*(round(float(coord), 3) for coord in atom.coord)))
-    mol.AddConformer(conformer)
-    rdDetermineBonds.DetermineConnectivity(mol)
-    rows, cols = [], []
-    for bond in mol.GetBonds():
-        i, j = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
-        rows += [i, j]
-        cols += [j, i]
-    graph = csr_matrix((np.ones(len(rows), dtype=np.int8), (rows, cols)), shape=(len(atoms), len(atoms)))
     element = np.array([atom.element for atom in atoms])
     resname = np.array([atom.get_parent().resname for atom in atoms])
     residues = {residue.full_id: index for index, residue in enumerate(structure.get_residues())}
+    residue_indices = np.array([residues[atom.get_parent().full_id] for atom in atoms])
+    is_water = resname == "HOH"
+    graph = bond_graph(atomic_numbers=np.array([atomic_numbers[atom.element.capitalize()] for atom in atoms]),
+                       positions=np.array([[round(float(coord), 3) for coord in atom.coord] for atom in atoms]),
+                       residues=residue_indices,
+                       residue_numbers=np.array([atom.get_parent().id[1] for atom in atoms]),
+                       is_water=is_water)
     return {"element": element,
             "is_H": element == "H",
             "is_C": element == "C",
             "is_CA": np.array([atom.name == "CA" and atom.element == "C" and not atom.get_parent().id[0].startswith("H_") for atom in atoms]),
-            "residue": np.array([residues[atom.get_parent().full_id] for atom in atoms]),
-            "is_water": resname == "HOH",
-            "is_water_O": (resname == "HOH") & (element == "O"),
+            "residue": residue_indices,
+            "is_water": is_water,
+            "is_water_O": is_water & (element == "O"),
             "indptr": graph.indptr,
             "indices": graph.indices}
 

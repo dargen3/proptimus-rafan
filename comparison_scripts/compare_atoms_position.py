@@ -125,8 +125,8 @@ for calculation_dir in sorted(glob("../calculations/AF-*")):
     try:
         original_structure = pdb_parser.get_structure("structure", glob(f"{calculation_dir}/input_PDB/*")[0])
         PROPTIMUS_RAPHANgfnff_structure = pdb_parser.get_structure("structure", glob(f"{calculation_dir}/optimised_PDB/*optimised.pdb")[0])
-        GFNFFca_structure = pdb_parser.get_structure("structure", f"{calculation_dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb")
-        PROPTIMUS_RAPHANgfnff_GFNFFca_structure = pdb_parser.get_structure("structure", f"{calculation_dir}/constrained_alpha_carbons_optimisations/raphan/xtbopt.pdb")
+        GFNFFca_structure = pdb_parser.get_structure("structure", f"{calculation_dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb")
+        PROPTIMUS_RAPHANgfnff_GFNFFca_structure = pdb_parser.get_structure("structure", f"{calculation_dir}/fixed_alpha_carbons_optimisations/raphan/xtbopt.pdb")
 
         SETraphan_SETca_diffs = atom_coordinates_diferences(GFNFFca_structure, PROPTIMUS_RAPHANgfnff_structure)
         SEToriginal_SETca_diffs = atom_coordinates_diferences(GFNFFca_structure, original_structure)

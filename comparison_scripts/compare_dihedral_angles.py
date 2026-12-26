@@ -94,8 +94,8 @@ for calculation_dir in sorted(glob("../calculations/AF-*")):
     try:
         original_structure_file = glob(f"{calculation_dir}/input_PDB/*")[0]
         PROPTIMUS_RAPHANgfnff_structure_file = glob(f"{calculation_dir}/optimised_PDB/*optimised.pdb")[0]
-        GFNFFca_structure_file = f"{calculation_dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb"
-        PROPTIMUS_RAPHANgfnff_GFNFFca_structure_file = f"{calculation_dir}/constrained_alpha_carbons_optimisations/raphan/xtbopt.pdb"
+        GFNFFca_structure_file = f"{calculation_dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb"
+        PROPTIMUS_RAPHANgfnff_GFNFFca_structure_file = f"{calculation_dir}/fixed_alpha_carbons_optimisations/raphan/xtbopt.pdb"
     
         SETraphan_SETca.extend(get_dihedral_angles(PROPTIMUS_RAPHANgfnff_structure_file, GFNFFca_structure_file))
         SEToriginal_SETca.extend(get_dihedral_angles(original_structure_file, GFNFFca_structure_file))

@@ -24,9 +24,18 @@ dependencies = [
   "biopython>=1.85",
   "gfnff==0.3.2",
   "numpy>=1.21",
-  "rdkit>=2025.9.1",
   "scipy>=1.10",
   "tqdm>=4.67",
+]
+
+[project.optional-dependencies]
+# packages used only by the scripts in the comparison_scripts directory
+comparison = [
+  "biotite",
+  "kaleido<1",
+  "MDAnalysis",
+  "plotly",
+  "rdkit>=2025.9.1",
 ]
 
 [project.scripts]

@@ -81,9 +81,9 @@ d_omegas = []
 d_chi1s = []
 counter = 0
 for dir in sorted(glob("../calculations/AF-*")):
-    if not Path(f"{dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
+    if not Path(f"{dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
         continue
-    compare_dihedrals(glob(f"{dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb")[0], glob(f"{dir}/optimised_PDB/*optimised.pdb")[0], d_phis, d_psis, d_omegas, d_chi1s)
+    compare_dihedrals(glob(f"{dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb")[0], glob(f"{dir}/optimised_PDB/*optimised.pdb")[0], d_phis, d_psis, d_omegas, d_chi1s)
     counter += 1
 d_phis = np.concatenate(d_phis)
 d_psis = np.concatenate(d_psis)
@@ -109,9 +109,9 @@ d_omegas = []
 d_chi1s = []
 counter = 0
 for dir in sorted(glob("../calculations/AF-*")):
-    if not Path(f"{dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
+    if not Path(f"{dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
         continue
-    compare_dihedrals(glob(f"{dir}/input_PDB/*")[0], f"{dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb", d_phis, d_psis, d_omegas, d_chi1s)
+    compare_dihedrals(glob(f"{dir}/input_PDB/*")[0], f"{dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb", d_phis, d_psis, d_omegas, d_chi1s)
     counter += 1
 d_phis = np.concatenate(d_phis)
 d_psis = np.concatenate(d_psis)
@@ -137,9 +137,9 @@ d_omegas = []
 d_chi1s = []
 counter = 0
 for dir in sorted(glob("../calculations/AF-*")):
-    if not Path(f"{dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
+    if not Path(f"{dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
         continue
-    compare_dihedrals(glob(f"{dir}/optimised_PDB/*optimised.pdb")[0], f"{dir}/constrained_alpha_carbons_optimisations/raphan/xtbopt.pdb", d_phis, d_psis, d_omegas, d_chi1s)
+    compare_dihedrals(glob(f"{dir}/optimised_PDB/*optimised.pdb")[0], f"{dir}/fixed_alpha_carbons_optimisations/raphan/xtbopt.pdb", d_phis, d_psis, d_omegas, d_chi1s)
     counter += 1
 d_phis = np.concatenate(d_phis)
 d_psis = np.concatenate(d_psis)
@@ -165,9 +165,9 @@ d_omegas = []
 d_chi1s = []
 counter = 0
 for dir in sorted(glob("../calculations/AF-*")):
-    if not Path(f"{dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
+    if not Path(f"{dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
         continue
-    compare_dihedrals(glob(f"{dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb")[0], f"{dir}/constrained_alpha_carbons_optimisations/raphan/xtbopt.pdb", d_phis, d_psis, d_omegas, d_chi1s)
+    compare_dihedrals(glob(f"{dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb")[0], f"{dir}/fixed_alpha_carbons_optimisations/raphan/xtbopt.pdb", d_phis, d_psis, d_omegas, d_chi1s)
     counter += 1
 d_phis = np.concatenate(d_phis)
 d_psis = np.concatenate(d_psis)
@@ -193,9 +193,9 @@ d_omegas = []
 d_chi1s = []
 counter = 0
 for dir in sorted(glob("../calculations/AF-*")):
-    if not Path(f"{dir}/constrained_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
+    if not Path(f"{dir}/fixed_alpha_carbons_optimisations/original/xtbopt.pdb").exists():
         continue
-    compare_dihedrals(glob(f"{dir}/input_PDB/*")[0], f"{dir}/constrained_alpha_carbons_optimisations/raphan/xtbopt.pdb", d_phis, d_psis, d_omegas, d_chi1s)
+    compare_dihedrals(glob(f"{dir}/input_PDB/*")[0], f"{dir}/fixed_alpha_carbons_optimisations/raphan/xtbopt.pdb", d_phis, d_psis, d_omegas, d_chi1s)
     counter += 1
 d_phis = np.concatenate(d_phis)
 d_psis = np.concatenate(d_psis)

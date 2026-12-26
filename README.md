@@ -92,7 +92,7 @@ docker run --rm --name proptimus \
 
 ## Reproduction of test results from the publication about PROPTIMUS RAPHAN
 
-The comparison_scripts directory contains several Python scripts for reproducing the results from the publication. To run the scripts, you need to download and unzip the calculation.zip file from [supplementary files](https://onedata.e-infra.cz/ozw/onezone/i#/public/shares/baa17140ec395e18bd97e089d1c7b683ch7f7a).
+The comparison_scripts directory contains several Python scripts for reproducing the results from the publication. Packages needed by the scripts can be installed by `pip install ".[comparison]"`. To run the scripts, you need to download and unzip the calculation.zip file from [supplementary files](https://onedata.e-infra.cz/ozw/onezone/i#/public/shares/baa17140ec395e18bd97e089d1c7b683ch7f7a).
 
 ## License
 
